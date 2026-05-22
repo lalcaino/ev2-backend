@@ -1,10 +1,10 @@
-# Archivo: backend/entrypoint.sh
+#!/bin/sh
 
 # 1. Esperar a que la base de datos esté lista
 echo "Esperando a que PostgreSQL ($DB_HOST) despierte..."
 python -c "
 import socket, time, os
-db_host = os.environ.get('DB_HOST', 'db') # Toma DB_HOST, si no existe usa 'db'
+db_host = os.environ.get('DB_HOST', 'db')
 while True:
     try:
         socket.create_connection((db_host, 5432), timeout=1)
@@ -31,4 +31,4 @@ else:
 "
 
 echo "Iniciando servidor Django..."
-exec "$@"
+exec python manage.py runserver 0.0.0.0:8000
